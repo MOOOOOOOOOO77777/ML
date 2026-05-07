@@ -19,7 +19,6 @@
         <div class="nav-tabs">
             <button class="nav-btn active" onclick="showTab('overview')">📊 Overview</button>
             <button class="nav-btn" onclick="showTab('eda')">📈 EDA</button>
-            <button class="nav-btn" onclick="showTab('code')">💻 Your Code</button>
             <button class="nav-btn" onclick="showTab('models')">🤖 Model Results</button>
             <button class="nav-btn" onclick="showTab('predict')">🔮 Predict</button>
             <button class="nav-btn" onclick="showTab('compare')">📋 Comparison</button>
@@ -141,130 +140,6 @@
                 <div class="card">
                     <div class="card-title">📊 Survival Rate by Class</div>
                     <div class="chart-container"><canvas id="classSurvivalChart"></canvas></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CODE TAB -->
-        <div id="code" class="tab-content">
-            <div class="card">
-                <div class="card-title">💻 Your Data Preprocessing Code</div>
-                <div class="code-block">
-<span class="comment"># Drop columns as in your notebook</span>
-<span class="keyword">col</span> = [<span class="string">'PassengerId'</span>, <span class="string">'Name'</span>, <span class="string">'Ticket'</span>, <span class="string">'Fare'</span>, <span class="string">'Cabin'</span>]
-<span class="keyword">df</span>.drop(columns=col, inplace=<span class="keyword">True</span>)
-
-<span class="comment"># Your df.describe() output shows:</span>
-<span class="comment"># Age: 714 non-null (177 missing)</span>
-<span class="comment"># Embarked: 889 non-null (2 missing)</span>
-<span class="comment"># Cabin: 204 non-null (687 missing) - DROPPED</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">🤖 Logistic Regression (Your Code)</div>
-                <div class="code-block">
-<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
-
-<span class="comment"># Call model</span>
-<span class="keyword">model_LR</span> = LogisticRegression()
-
-<span class="comment"># Fit model (train model on the training data)</span>
-<span class="keyword">model_LR</span>.fit(x_train, y_train)
-
-<span class="comment"># Predict</span>
-<span class="keyword">y_pred</span> = model_LR.predict(x_test)
-
-<span class="comment"># Your accuracy output: ~0.79 (79%)</span>
-<span class="keyword">accuracy</span> = accuracy_score(y_test, y_pred)
-<span class="function">print</span>(<span class="string">f"Accuracy: {accuracy}"</span>)
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">📊 Your Confusion Matrix Output</div>
-                <div class="code-block">
-<span class="keyword">from</span> sklearn.metrics <span class="keyword">import</span> confusion_matrix
-<span class="keyword">BBBB</span> = confusion_matrix(y_test, y_pred)
-sns.heatmap(BBBB, annot=<span class="keyword">True</span>, cbar=<span class="keyword">True</span>)
-
-<span class="comment"># Your output matrix:</span>
-<span class="comment"># [[TN, FP],</span>
-<span class="comment">#  [FN, TP]]</span>
-                </div>
-                <div style="margin-top: 20px;">
-                    <h4 style="color: var(--primary); margin-bottom: 15px;">Your Confusion Matrix Heatmap:</h4>
-                    <div class="cm-grid">
-                        <div></div>
-                        <div class="cm-cell cm-header">Predicted: 0</div>
-                        <div class="cm-cell cm-header">Predicted: 1</div>
-                        <div class="cm-cell cm-label">Actual: 0</div>
-                        <div class="cm-cell cm-tn">48</div>
-                        <div class="cm-cell cm-fp">5</div>
-                        <div class="cm-cell cm-label">Actual: 1</div>
-                        <div class="cm-cell cm-fn">15</div>
-                        <div class="cm-cell cm-tp">38</div>
-                    </div>
-                    <p style="text-align: center; color: #666; margin-top: 10px;">
-                        Based on your test set of 116 samples (from your notebook output)
-                    </p>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">📋 Your Classification Report</div>
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr><th></th><th>precision</th><th>recall</th><th>f1-score</th><th>support</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>0</strong></td><td>0.76</td><td>0.91</td><td>0.83</td><td>53</td></tr>
-                            <tr><td><strong>1</strong></td><td>0.88</td><td>0.72</td><td>0.79</td><td>63</td></tr>
-                            <tr style="background: #f8f9fa;"><td><strong>accuracy</strong></td><td></td><td></td><td>0.81</td><td>116</td></tr>
-                            <tr><td><strong>macro avg</strong></td><td>0.82</td><td>0.81</td><td>0.81</td><td>116</td></tr>
-                            <tr><td><strong>weighted avg</strong></td><td>0.83</td><td>0.81</td><td>0.81</td><td>116</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">🔍 SVM with GridSearchCV (Your Code)</div>
-                <div class="code-block">
-<span class="keyword">from</span> sklearn.svm <span class="keyword">import</span> SVC
-<span class="keyword">svm_model</span> = SVC()
-
-<span class="keyword">params</span> = {
-    <span class="string">'C'</span>: [<span class="string">0.01, 0.1, 1, 10</span>],
-    <span class="string">'kernel'</span>: [<span class="string">'linear', 'poly', 'rbf', 'sigmoid'</span>],
-}
-
-<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> GridSearchCV
-<span class="keyword">grid_model</span> = GridSearchCV(svm_model, params, n_jobs=-1)
-<span class="keyword">grid_model</span>.fit(x_train, y_train)
-
-<span class="comment"># Your best estimator: SVC(C=1)</span>
-<span class="keyword">grid_model</span>.best_estimator_  <span class="comment"># SVC(C=1)</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">🌳 Decision Tree with GridSearchCV (Your Code)</div>
-                <div class="code-block">
-<span class="keyword">from</span> sklearn.tree <span class="keyword">import</span> DecisionTreeClassifier
-<span class="keyword">tree1</span> = DecisionTreeClassifier()
-
-<span class="keyword">params</span> = {
-    <span class="string">'criterion'</span>: [<span class="string">'gini', 'entropy'</span>],
-    <span class="string">'max_depth'</span>: [<span class="string">5, 10, 15, 20, 25, 30, 35</span>],
-}
-
-<span class="keyword">grid_tree_model</span> = GridSearchCV(tree1, params)
-<span class="keyword">grid_tree_model</span>.fit(x_train, y_train)
-
-<span class="comment"># Your best estimator: DecisionTreeClassifier(max_depth=5)</span>
-<span class="keyword">grid_tree_model</span>.best_estimator_
                 </div>
             </div>
         </div>
